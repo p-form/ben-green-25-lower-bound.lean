@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Green25.Challenge",
+  "solution_module": "Green25.Solution",
+  "theorem_names": [
+    "Green25.even_sums_add_roth_ge",
+    "Green25.stretched_exponential_range",
+    "Green25.green_25_lower_of_kelleyMeka"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

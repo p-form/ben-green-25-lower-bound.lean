@@ -1,0 +1,192 @@
+version: "v0.4"
+
+project:
+  name: "A lower bound for monochromatic sums in Green's Problem 25 (conditional on the Kelley–Meka bound)"
+  description: >-
+    Green's Problem 25 asks for which k every partition of [N] = {1, …, N} into k classes has at
+    least N/10 integers that are sums of two distinct elements of the same class. The package
+    proves unconditionally that for every partition of [N] into k classes these sums include at
+    least N − k·r₃(N) even integers, where r₃(N) is the Roth number. Assuming as an explicit
+    hypothesis the quantitative Roth bound r₃(N) ≤ C N exp(−c (log N)^β) with C, c, β > 0
+    (proved by Kelley and Meka with β = 1/12, and not formalised here), it deduces at least N/2
+    such sums whenever k(N) ≤ exp(c (log N)^β)/(2C), and that L(N) = log N satisfies every clause
+    of the Formal Conjectures lower-bound statement Green25.green_25.lower.
+  authors:
+    - "John Xie"
+    - "Daniel Huang"
+  responsible_maintainers:
+    - "Daniel Huang"
+    - "John Xie"
+  license: "CC-BY-4.0"
+
+sources:
+  - title: "A lower bound for monochromatic sums in Green's Problem 25"
+    authors:
+      - "John Xie"
+      - "Daniel Huang"
+    id: "https://doi.org/10.5281/zenodo.24703480"
+    type: "paper"
+    location: "Theorem 1, Corollary 2 and the deduction of the lower-bound conjecture in Section 2"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Preprint (2026) by the authors of this package, archived on Zenodo; a copy is
+      green-25-lower.pdf in the repository root. Theorem 1 is formalised unconditionally.
+      Corollary 2 and the lower-bound deduction are formalised with the quantitative Roth bound
+      as an explicit hypothesis, as the preprint's Section 3 says. The preprint's remark on
+      Raghavan's estimate is not formalised.
+  - title: "Strong bounds for 3-progressions"
+    authors:
+      - "Zander Kelley"
+      - "Raghu Meka"
+    id: "https://arxiv.org/abs/2302.05537v6"
+    type: "paper"
+    location: "Theorem 1.2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Supplies the quantitative Roth bound r₃(N) ≤ C N exp(−c (log N)^{1/12}). The bound is not
+      proved in this package; it enters the last two theorems only as the hypothesis
+      Green25.KelleyMeka C c β with C, c, β > 0.
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.25"
+    type: "other"
+    location: "Problem 25"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the problem. Its exact threshold question remains open and is not claimed here.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/GreensOpenProblems/25.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/25.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies Property25 and bestLower from this file, and restrictedSumset from
+      FormalConjecturesForMathlib/Combinatorics/Additive/RestrictedSumset.lean.
+      Green25.green_25_lower_of_kelleyMeka is the statement green_25.lower with
+      green_25.lower.answer set to fun N => Real.log N, the notation g ≪ f written out as
+      g =O[atTop] f, and the Kelley–Meka hypothesis added. Formal Conjectures issue #8859 and
+      pull request #8860 propose recording this answer.
+  - title: "Green25.lean (Lean 4.19.0, Mathlib v4.19.0)"
+    authors:
+      - "John Xie"
+      - "Daniel Huang"
+    id: "https://github.com/p-form/ben-green-25-lower-bound.lean/blob/23b941b09595f1c75f175e08f5ee31710afc576f/Green25.lean"
+    relationship: "supersedes"
+    note: >-
+      The earlier version of the same proofs, cited by the preprint and kept as
+      archive/Green25-lean-4.19.lean. This package ports it to Lean v4.35.0 and Mathlib
+      ccbef15e, states the sumsets with the Formal Conjectures definition of the restricted
+      sumset, and splits it into a Challenge and a Solution.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B30"
+    - "05D10"
+
+status:
+  scope: >-
+    Three selected theorems: Green25.even_sums_add_roth_ge (unconditional),
+    Green25.stretched_exponential_range and Green25.green_25_lower_of_kelleyMeka (both assuming
+    Green25.KelleyMeka C c β). The Challenge defines restrictedSumset, Property25, bestLower and
+    KelleyMeka.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Green25.even_sums_add_roth_ge"
+      file: "Green25/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Green25/comparator.json"
+    - declaration: "Green25.stretched_exponential_range"
+      file: "Green25/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Green25/comparator.json"
+    - declaration: "Green25.green_25_lower_of_kelleyMeka"
+      file: "Green25/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Green25/comparator.json"
+  known_gaps: >-
+    The Kelley–Meka bound is assumed, not proved: the second and third theorems hold under the
+    hypothesis KelleyMeka C c β, and say nothing unconditional about Problem 25 beyond Theorem 1.
+    The exact threshold in Problem 25 is not addressed.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) ported the earlier Lean 4.19 file to Lean v4.35.0 and Mathlib
+        ccbef15e, restated it with the Formal Conjectures definitions, split it into the
+        Challenge and Solution, and wrote this metadata, under the direction of Daniel Huang.
+        John Xie and Daniel Huang are the human authors.
+  spend_usd: "not available"
+  notes: >-
+    The proofs are those of the earlier Lean file with small changes for the new Mathlib and
+    the offDiag form of the restricted sumset.
+
+fidelity:
+  divergences: >-
+    Mathlib's rothNumberNat N is the Roth number of {0, …, N − 1}, which equals that of [N] by
+    translation; the Solution proves this identification. The quantitative Roth bound is a
+    hypothesis rather than a theorem, with general β > 0 in place of Kelley and Meka's 1/12.
+    Green25.green_25_lower_of_kelleyMeka matches the Formal Conjectures statement clause for
+    clause apart from that hypothesis.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks: lake build with no warnings in the Solution, axiom check of the three selected
+    theorems, and a comparison of the copied definitions with Formal Conjectures. No external
+    human review is claimed.
+
+alignment:
+  namespace: "Green25"
+  statements:
+    - source: >-
+        Theorem 1: for every partition of [N] into k classes, the restricted sumsets of the
+        classes contain at least N − k r₃(N) even integers in total.
+      lean: "Green25.even_sums_add_roth_ge"
+      module: "Green25.Solution"
+      status: "proved"
+    - source: >-
+        Corollary 2: with the Kelley–Meka constants C, c, for all large N every partition of [N]
+        into at most exp(c (log N)^{1/12})/(2C) classes yields at least N/2 even monochromatic
+        sums of distinct elements.
+      lean: "Green25.stretched_exponential_range"
+      module: "Green25.Solution"
+      status: "proved"
+      note: "Conditional on the Kelley–Meka bound, stated as a hypothesis with general β > 0."
+    - source: >-
+        L(N) = log N witnesses the lower-bound conjecture associated with Problem 25 in Formal
+        Conjectures.
+      lean: "Green25.green_25_lower_of_kelleyMeka"
+      module: "Green25.Solution"
+      status: "proved"
+      note: "Conditional on the Kelley–Meka bound, stated as a hypothesis."
