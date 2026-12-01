@@ -80,7 +80,7 @@ related_formalizations:
     relationship: "supersedes"
     note: >-
       The earlier version of the same proofs, cited by the preprint and kept as
-      archive/Green25-lean-4.19.lean. This package ports it to Lean v4.35.0 and Mathlib
+      archive/Green25-lean-4.19.lean.txt. This package ports it to Lean v4.35.0 and Mathlib
       ccbef15e, states the sumsets with the Formal Conjectures definition of the restricted
       sumset, and splits it into a Challenge and a Solution.
 

@@ -35,7 +35,7 @@ threshold asked for in Problem 25 remains open.
 `.github/workflows/palomar-preflight.yml` runs Palomar's mechanical checks.
 
 The earlier Lean 4.19 version cited in the preprint is kept as
-[`archive/Green25-lean-4.19.lean`](archive/Green25-lean-4.19.lean). It is not part of the Lake
+[`archive/Green25-lean-4.19.lean.txt`](archive/Green25-lean-4.19.lean.txt). It is not part of the Lake
 build; check it with `lake env lean` from a Mathlib `v4.19.0` checkout.
 
 ## Licence
