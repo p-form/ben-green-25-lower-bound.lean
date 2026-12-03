@@ -4,6 +4,7 @@ John Xie and Daniel Huang
 
 - [Preprint PDF](green-25-lower.pdf)
 - [Lean 4 Challenge](Green25/Challenge.lean) and [proof](Green25/Solution.lean)
+- [Palomar verification (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000005&version=1)
 - [Archived preprint and Lean file](https://doi.org/10.5281/zenodo.24703480)
 
 For a partition of $[N]$ into $k$ classes, the union of the restricted sumsets contains at least
